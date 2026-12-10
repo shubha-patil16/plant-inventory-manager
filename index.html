@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Inventory Manager – Injection Molding</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🏭 <span>MoldTrack</span> <small>Injection Molding Inventory</small></div>
+  <nav id="nav">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="production">Parts Done</button>
+    <button data-view="transfer">Transfers</button>
+    <button data-view="parts">Parts Master</button>
+    <button data-view="trace">Lot Trace</button>
+    <button data-view="log">Movement Log</button>
+  </nav>
+</header>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="view active">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Stock by Location</h3><div id="locFlow" class="flow"></div></div>
+      <div class="card"><h3>⚠ Alerts</h3><ul id="alerts" class="alerts"></ul></div>
+    </div>
+    <div class="card"><h3>Inventory by Lot</h3><div class="tablewrap"><table id="stockTable"></table></div></div>
+  </section>
+
+  <!-- PRODUCTION -->
+  <section id="production" class="view">
+    <div class="card">
+      <h3>Log Finished Parts (moves to Finished Goods Store)</h3>
+      <form id="prodForm" class="form">
+        <label>Part<select name="part" required></select></label>
+        <label>Machine<select name="machine">
+          <option>IM-01</option><option>IM-02</option><option>IM-03</option><option>IM-04</option>
+          <option>IM-05</option><option>IM-06</option><option>IM-07</option><option>IM-08</option></select></label>
+        <label>Shift<select name="shift"><option>A</option><option>B</option><option>C</option></select></label>
+        <label>Good Qty<input type="number" name="good" min="1" required></label>
+        <label>Reject Qty<input type="number" name="reject" min="0" value="0"></label>
+        <label>Rack<select name="rack"><option>R1</option><option>R2</option><option>R3</option><option>R4</option><option>R5</option><option>R6</option></select></label>
+        <label>Operator<input name="by" placeholder="Name" required></label>
+        <button type="submit" class="primary">Record Production</button>
+      </form>
+    </div>
+    <div class="card"><h3>Recent Production</h3><div class="tablewrap"><table id="prodTable"></table></div></div>
+  </section>
+
+  <!-- TRANSFER -->
+  <section id="transfer" class="view">
+    <div class="card">
+      <h3>Transfer Lot to Next Stop</h3>
+      <form id="xferForm" class="form">
+        <label>Lot (current location)<select name="key" required></select></label>
+        <label>To Location<select name="to" required></select></label>
+        <label>Quantity<input type="number" name="qty" min="1" required></label>
+        <label>Moved By<input name="by" placeholder="Name" required></label>
+        <button type="submit" class="primary">Transfer</button>
+      </form>
+      <p id="xferMsg" class="msg"></p>
+    </div>
+    <div class="card"><h3>Process Flow</h3><div class="flowline" id="flowline"></div></div>
+  </section>
+
+  <!-- PARTS -->
+  <section id="parts" class="view">
+    <div class="card">
+      <h3>Add / Edit Part</h3>
+      <form id="partForm" class="form">
+        <input type="hidden" name="id">
+        <label>Part No.<input name="pn" required placeholder="DP-1001"></label>
+        <label>Name<input name="name" required placeholder="Dashboard Upper Panel"></label>
+        <label>Vehicle<input name="vehicle" placeholder="SUV-X1"></label>
+        <label>Material<select name="material"><option>PP</option><option>ABS</option><option>PC/ABS</option><option>TPO</option></select></label>
+        <label>Color<input name="color" placeholder="Black"></label>
+        <label>Mold ID<input name="mold" placeholder="M-101"></label>
+        <label>Cavities<input type="number" name="cav" min="1" value="1"></label>
+        <label>Min Stock<input type="number" name="min" min="0" value="100"></label>
+        <button type="submit" class="primary">Save Part</button>
+        <button type="reset" class="ghost">Clear</button>
+      </form>
+    </div>
+    <div class="card"><h3>Parts Master</h3><div class="tablewrap"><table id="partsTable"></table></div></div>
+  </section>
+
+  <!-- TRACE -->
+  <section id="trace" class="view">
+    <div class="card">
+      <h3>Lot Traceability</h3>
+      <div class="form"><label>Lot Number<input id="traceInput" list="lotList" placeholder="e.g. L-20261210-001"></label>
+      <datalist id="lotList"></datalist>
+      <button id="traceBtn" class="primary">Trace</button></div>
+      <div id="traceOut"></div>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section id="log" class="view">
+    <div class="card">
+      <h3>Movement Log</h3>
+      <div class="form">
+        <label>Filter<input id="logFilter" placeholder="part, lot, location, person..."></label>
+        <button id="csvBtn" class="primary">Export CSV</button>
+        <button id="resetBtn" class="ghost danger">Reset Demo Data</button>
+      </div>
+      <div class="tablewrap"><table id="logTable"></table></div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
