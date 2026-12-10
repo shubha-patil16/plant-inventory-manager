@@ -14,3 +14,5 @@ Prototype inventory app for an injection molding plant producing plastic vehicle
 
 ## Run
 Static site, no build. Open `index.html` or deploy to Vercel. Data is stored in browser localStorage (demo data auto-seeded).
+
+**Live:** https://plant-inventory-manager.vercel.app (auto-deploys on every push to `main`)
